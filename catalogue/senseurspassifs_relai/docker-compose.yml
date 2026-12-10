@@ -20,6 +20,7 @@ services:
       - MG_REDIS_PORT=6379
       - REDIS_PASSWORD_PATH=/run/secrets/passwd.redis.txt
       - KEY_PATH=/run/secrets/key_cert.pem
+      - XKEY_PATH=/run/secrets/xkey.pem
       - CA_PATH=/run/secrets/millegrille.pem
       - WEB_PORT=1443
       - WEBSOCKET_PORT=1444
@@ -38,6 +39,8 @@ services:
     secrets:
       - source: senseurspassifs_relai
         target: key_cert.pem
+      - source: senseurspassifs_relai_xkey
+        target: xkey.pem
       - source: passwd_redis
         target: passwd.redis.txt
     hostname: senseurspassifs_relai
@@ -56,5 +59,7 @@ configs:
 secrets:
   senseurspassifs_relai:
     file: ${MILLEGRILLES_ROOT}/secrets/senseurspassifs_relai.pem
+  senseurspassifs_relai_xkey:
+    file: ${MILLEGRILLES_ROOT}/secrets/senseurspassifs_relai.xkey.pem
   passwd_redis:
     file: ${MILLEGRILLES_ROOT}/secrets/redis.txt
