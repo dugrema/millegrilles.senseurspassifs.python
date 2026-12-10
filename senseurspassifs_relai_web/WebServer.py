@@ -50,6 +50,7 @@ class WebServer:
         runner = web.AppRunner(self.__app)
         await runner.setup()
         ssl_context = self.__manager.context.ssl_context
+        ssl_context.check_hostname = False  # Troubleshooting
         site = web.TCPSite(runner, None, web_port, ssl_context=ssl_context)
         try:
             await site.start()
@@ -114,6 +115,7 @@ class ServeurWebSocket:
     async def __serve(self):
         websocket_port = self.__manager.context.configuration.websocket_port
         ssl_context = self.__manager.context.ssl_context
+        ssl_context.check_hostname = False  # Troubleshooting
         async with serve(self.handle_client, None, websocket_port, ssl=ssl_context):
             self.__logger.info("Websocket started on port %d", websocket_port)
             await self.__manager.context.wait()  # wait until stopping
