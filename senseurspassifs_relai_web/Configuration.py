@@ -73,5 +73,5 @@ class SenseurspassifsRelaiWebConfiguration(MilleGrillesBusConfiguration):
         config = SenseurspassifsRelaiWebConfiguration()
         _parse_command_line()
         config.parse_config()
-        config.reload()
+        config.reload(fail_fast=True)
         return config
